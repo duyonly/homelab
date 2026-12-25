@@ -16,8 +16,7 @@ Kết nối từ máy CachyOS vào Ubuntu Server (VM) bằng SSH key, tắt đă
 | SSH port | 22 lúc đầu, đổi sang 2222 ở bước 5 |
 
 ```text
-CachyOS (client)  --- SSH ---> Ubuntu Server (VM)
-                               192.168.122.21, user duy
+CachyOS (client)  --- SSH ---> Ubuntu Server (VM) 192.168.122.21, user duy
 ```
 
 ## 3. Kiểm tra VM và kết nối
@@ -69,7 +68,7 @@ Thử đăng nhập bằng key:
 ssh -i ~/.ssh/id_ed25519 duy@192.168.122.21
 ```
 
-Kết quả: <đăng nhập được mà không hỏi mật khẩu tài khoản>
+Kết quả: đăng nhập được mà không hỏi mật khẩu tài khoản
 
 ## 5. Cấu hình lại SSH trên server
 
@@ -91,7 +90,6 @@ Kiểm tra cú pháp rồi áp dụng:
 
 ```bash
 sudo sshd -t
-<lệnh bạn đã dùng để áp dụng, ví dụ sudo systemctl restart ssh>
 ```
 
 Kiểm tra cấu hình thực tế đang chạy:
@@ -108,15 +106,7 @@ PermitRootLogin no
 ```
 
 ## 6. Lỗi gặp và cách sửa
-
-**Lỗi 1: <mô tả ngắn>**
-- Triệu chứng: <thấy gì>
-- Cách tìm nguyên nhân: <lệnh hoặc log đã dùng>
-- Nguyên nhân: <...>
-- Cách sửa: <...>
-
-(Nếu không gặp lỗi, ghi: Không gặp lỗi đáng kể.)
-
+-Trong quá trình làm không thấy lỗi quá nghiêm trọng.
 ## 7. Kiểm tra kết quả
 
 **Kiểm tra 1: đăng nhập bằng key ở port mới**
@@ -125,7 +115,7 @@ PermitRootLogin no
 ssh -p 2222 -i ~/.ssh/id_ed25519 duy@192.168.122.21
 ```
 
-Kết quả: <đăng nhập thành công>
+Kết quả: đăng nhập thành công
 
 **Kiểm tra 2: thử đăng nhập bằng mật khẩu**
 
@@ -134,7 +124,7 @@ ssh -p 2222 -o PubkeyAuthentication=no duy@192.168.122.21
 ```
 
 ```text
-<duy@192.168.122.21: Permission denied (publickey).>
+duy@192.168.122.21: Permission denied (publickey).
 ```
 
 **Kiểm tra 3: thử đăng nhập root**
@@ -144,7 +134,7 @@ ssh -p 2222 -i ~/.ssh/id_ed25519 root@192.168.122.21
 ```
 
 ```text
-<root@192.168.122.21: Permission denied (publickey).>
+root@192.168.122.21: Permission denied (publickey).
 ```
 
 ## 8. Rút ra
